@@ -1,0 +1,25 @@
+---
+import LanguageSwitch from '../components/ui/LanguageSwitch.astro';
+import Link from '../components/ui/Link.astro';
+import Section from './Section.astro';
+---
+
+<Section title="Components">
+  <div class="grid border border-line sm:grid-cols-2">
+    <div class="grid content-start gap-6 border-b border-line p-6 sm:border-e sm:border-b-0">
+      <p class="text-caption text-content-secondary">Link</p>
+      <div class="flex flex-wrap gap-4">
+        <Link href="https://github.com/Limerio" rel="me noopener noreferrer">GitHub</Link>
+        <Link href="mailto:contact@limerio.dev" lang="ja">メール</Link>
+        <Link href="https://github.com/Limerio/loadbalancer">Read the load balancer</Link>
+      </div>
+      <div class="flex flex-wrap gap-4 rounded-inset bg-surface-sunken p-4">
+        <Link href="https://github.com/Limerio">GitHub</Link>
+      </div>
+    </div>
+    <div class="grid content-start gap-6 p-6">
+      <p class="text-caption text-content-secondary">LanguageSwitch</p>
+      <LanguageSwitch current="ja" />
+    </div>
+  </div>
+</Section>

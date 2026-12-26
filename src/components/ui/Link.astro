@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class' | 'class:list' | 'style'> {
+  href: string;
+  /** Layout only, see Link.meta.ts. */
+  class?: string;
+}
+
+const { class: layout, ...attributes } = Astro.props;
+---
+
+<a
+  class:list={[
+    '-my-2 inline-block py-2 text-label underline decoration-content-secondary decoration-[0.09em] underline-offset-[0.22em] transition-colors duration-press ease-press hover:decoration-current',
+    layout,
+  ]}
+  {...attributes}><slot /></a
+>

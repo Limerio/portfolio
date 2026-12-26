@@ -32,6 +32,8 @@ jobs:
         run: pnpm format --check
       - name: Lint
         run: pnpm lint
+      - name: Check the design system
+        run: pnpm ds:validate
       - name: Typecheck
         run: pnpm typecheck
       - name: Check dependency policies

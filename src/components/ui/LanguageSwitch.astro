@@ -1,0 +1,42 @@
+---
+const languages = [
+  { code: 'en', flag: '🇬🇧', name: 'English', href: '/' },
+  { code: 'fr', flag: '🇫🇷', name: 'Français', href: '/fr/' },
+  { code: 'ja', flag: '🇯🇵', name: '日本語', href: '/ja/' },
+] as const;
+
+interface Props {
+  current: (typeof languages)[number]['code'];
+  /** Layout and position only, see LanguageSwitch.meta.ts. */
+  class?: string;
+}
+
+const { current, class: layout } = Astro.props;
+---
+
+<nav
+  class:list={[
+    'flex w-fit gap-1 rounded-pill border border-line bg-surface-raised p-1 shadow-float',
+    layout,
+  ]}
+  aria-label="Language"
+>
+  {
+    languages.map(({ code, flag, name, href }) => (
+      <a
+        class:list={[
+          'inline-flex min-h-8 min-w-9 items-center justify-center rounded-pill text-label transition-colors duration-press ease-press',
+          code === current
+            ? 'bg-action text-content-on-action'
+            : 'text-content-secondary hover:bg-surface-sunken',
+        ]}
+        href={href}
+        hreflang={code}
+        aria-label={name}
+        aria-current={code === current ? 'page' : undefined}
+      >
+        {flag}
+      </a>
+    ))
+  }
+</nav>

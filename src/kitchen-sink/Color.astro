@@ -1,0 +1,96 @@
+---
+import Section from './Section.astro';
+import { system } from './system';
+
+const surfaces = [
+  ['surface-page', 'bg-surface-page'],
+  ['surface-raised', 'bg-surface-raised'],
+  ['surface-sunken', 'bg-surface-sunken'],
+];
+const texts = [
+  ['content-primary', 'text-content-primary', 'I build clean, practical web applications.'],
+  ['content-secondary', 'text-content-secondary', 'Load balancer, written in Rust. March 2024.'],
+  ['accent', 'text-accent', 'This is the phrase being read right now.'],
+];
+const edges = [
+  ['line', 'border-line', '1'],
+  ['line-strong', 'border-line-strong', '3'],
+];
+const used = new Set(
+  [...Object.values(system.colors.light), ...Object.values(system.colors.dark)].map(value =>
+    value.slice('{colors.'.length, -1),
+  ),
+);
+---
+
+<Section title="Color">
+  <div class="grid border border-line lg:grid-cols-3">
+    {
+      surfaces.map(([surface, background]) => (
+        <div class:list={['grid gap-6 p-6', background]}>
+          <p class="text-caption">{surface}</p>
+          {texts.map(([role, color, sentence]) => (
+            <div>
+              <p class:list={[color]} data-sample>{sentence}</p>
+              <p class="text-caption">
+                {role}
+              </p>
+              <p class="text-caption tabular-nums" data-ratio="text" />
+            </div>
+          ))}
+          <div class="grid grid-cols-2 gap-4">
+            {edges.map(([role, border, min]) => (
+              <div>
+                <div class:list={['mb-2 h-12 rounded-inset border', border]} data-sample />
+                <p class="text-caption">{role}</p>
+                <p class="text-caption tabular-nums" data-ratio="edge" data-min={min} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="grid gap-8 lg:grid-cols-2">
+    <div>
+      <p class="mb-3 text-caption text-content-secondary">Nested: page, raised, sunken</p>
+      <div class="rounded-panel border border-line bg-surface-raised p-2">
+        <p class="p-4">What I made in 2023</p>
+        <p class="rounded-inset bg-surface-sunken p-4 text-content-secondary">
+          A key-value store, a load balancer, a file hasher
+        </p>
+      </div>
+    </div>
+    <div>
+      <p class="mb-3 text-caption text-content-secondary">action, action-hover</p>
+      <div class="flex gap-4">
+        <div>
+          <p class="rounded-pill bg-action px-5 py-3 text-content-on-action" data-sample>Play the story</p>
+          <p class="mt-2 text-caption tabular-nums" data-ratio="text"></p>
+        </div>
+        <div>
+          <p class="rounded-pill bg-action-hover px-5 py-3 text-content-on-action" data-sample>Play the story</p>
+          <p class="mt-2 text-caption tabular-nums" data-ratio="text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {
+    ['sand', 'vermilion'].map(name => (
+      <div>
+        <p class="mb-3 text-caption text-content-secondary">{name}</p>
+        <div class="grid grid-cols-4 lg:grid-cols-13">
+          {Object.entries(system.colors[name]!).map(([step, value]) => (
+            <div>
+              <div class="h-12" style={`background:${value}`} />
+              <p class="mt-1 text-caption tabular-nums">
+                {step}
+                {!used.has(`${name}.${step}`) && ' unused'}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</Section>

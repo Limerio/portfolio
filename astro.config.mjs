@@ -4,10 +4,25 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+/** @type {import('astro').AstroIntegration} */
+const kitchenSink = {
+  name: 'kitchen-sink',
+  hooks: {
+    // Dev only, so the route is a 404 in production.
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command !== 'dev') return;
+      injectRoute({
+        pattern: '/kitchen-sink',
+        entrypoint: './src/kitchen-sink/index.astro',
+      });
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://limerio.dev',
-  integrations: [sitemap()],
+  integrations: [sitemap(), kitchenSink],
   compressHTML: true,
   security: {
     csp: {

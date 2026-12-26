@@ -1,0 +1,190 @@
+---
+// Placeholder for judging colors and type only. The copy and the reading interaction were
+// both rejected: redesign them, don't build the homepage from this file.
+const chapters = [
+  {
+    year: '2023',
+    title: 'Under the hood',
+    phrases: [
+      'I wanted to know what was under the tools I used every day.',
+      'So I picked up Rust and rebuilt small versions of them.',
+      'A key-value store.',
+      'A load balancer.',
+      'A tool that hashes files.',
+      'None of it was meant for production.',
+    ],
+    tools: 'Rust, SQLite, Docker, Terraform, Ansible',
+    projects: ['cache-server', 'loadbalancer', 'file-hash', 'currency-converter'],
+  },
+  {
+    year: '2024',
+    title: 'Building with others',
+    phrases: [
+      'Then the projects got bigger than one person.',
+      'With a-little-byte, I worked on the parts nobody sees:',
+      'pipelines, containers, databases, payments.',
+      'On the side, I wrote a small shell in Go.',
+    ],
+    tools: 'Go, TypeScript, Docker, Stripe, better-auth',
+    projects: ['a-little-byte', 'shell-go', 'todos-cli-app'],
+  },
+  {
+    year: '2026',
+    title: 'Now I build with agents',
+    phrases: [
+      'Claude Code, Codex and Grok Build, all in one place.',
+      'I still read the code.',
+      'This year, five of my lint rules shipped in oxc and tsgolint.',
+      'The tools changed. The curiosity didn’t.',
+    ],
+    tools: 'T3 Code, Claude Code, Codex, Grok Build',
+    projects: ['oxc', 'tsgolint', 'npmx.dev'],
+  },
+];
+---
+
+<section class="relative px-5 pt-16 sm:px-10" id="together" data-story>
+  <div class="mx-auto max-w-5xl">
+    {
+      chapters.map(chapter => (
+        <article class="grid items-start gap-8 pb-28 lg:grid-cols-3 lg:gap-16">
+          <div class="lg:col-span-2">
+            <p class="text-caption text-content-secondary tabular-nums">{chapter.year}</p>
+            <h2 class="mt-2 mb-6 text-title text-balance">{chapter.title}</h2>
+            <div class="grid max-w-prose gap-4 text-story">
+              {chapter.phrases.map(phrase => (
+                <p
+                  class="text-content-secondary transition-colors duration-phrase ease-phrase data-[state=now]:text-accent data-[state=read]:text-content-primary"
+                  data-phrase
+                >
+                  {phrase}
+                </p>
+              ))}
+            </div>
+          </div>
+          <aside class="rounded-panel border border-line bg-surface-raised p-2 lg:sticky lg:top-24">
+            <div class="p-4">
+              <h3 class="text-caption text-content-secondary">Tools</h3>
+              <p>{chapter.tools}</p>
+            </div>
+            <div class="rounded-inset bg-surface-sunken p-4">
+              <h3 class="text-caption text-content-secondary">Projects</h3>
+              <ul>{chapter.projects.map(project => <li>{project}</li>)}</ul>
+            </div>
+          </aside>
+        </article>
+      ))
+    }
+  </div>
+  <div class="sticky bottom-4 flex justify-center pb-4">
+    <div
+      class="flex w-full max-w-md items-center gap-4 rounded-panel border border-line bg-surface-raised p-2 pe-5 shadow-float"
+    >
+      <button
+        class="min-h-11 w-24 shrink-0 rounded-inset bg-action text-label text-content-on-action transition duration-press ease-press select-none hover:bg-action-hover active:scale-97"
+        type="button"
+        data-play>Play</button
+      >
+      <label class="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-caption">
+        Speed
+        <input
+          class="h-11 min-w-0 flex-1 accent-accent"
+          type="range"
+          min="0.5"
+          max="2"
+          step="0.25"
+          value="1"
+          data-speed
+        />
+        <output class="w-10 text-end tabular-nums" data-speed-label>1×</output>
+      </label>
+    </div>
+  </div>
+</section>
+
+<script>
+  const WORDS_PER_MINUTE = 200;
+  const PAUSE_MS = 500;
+  const READING_LINE = 0.4;
+
+  const story = document.querySelector<HTMLElement>('[data-story]')!;
+  const phrases = [...story.querySelectorAll<HTMLElement>('[data-phrase]')];
+  const play = story.querySelector<HTMLButtonElement>('[data-play]')!;
+  const speed = story.querySelector<HTMLInputElement>('[data-speed]')!;
+  const speedLabel = story.querySelector<HTMLOutputElement>('[data-speed-label]')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let current = -1;
+  let progress = 0;
+  let playing = false;
+  let last = 0;
+
+  function show(index: number): void {
+    if (index === current) return;
+    current = index;
+    progress = 0;
+    phrases.forEach((phrase, i) => {
+      phrase.dataset.state = i < index ? 'read' : i === index ? 'now' : 'next';
+    });
+  }
+
+  function follow(): void {
+    const box = phrases[current]!.getBoundingClientRect();
+    scrollTo({
+      top: scrollY + box.top + box.height / 2 - innerHeight * READING_LINE,
+      behavior: calm.matches ? 'auto' : 'smooth',
+    });
+  }
+
+  function duration(phrase: HTMLElement): number {
+    const words = phrase.textContent!.trim().split(/\s+/).length;
+    return (words / WORDS_PER_MINUTE) * 60_000 + PAUSE_MS;
+  }
+
+  function tick(now: number): void {
+    if (!playing) return;
+    progress += ((now - last) * speed.valueAsNumber) / duration(phrases[current]!);
+    last = now;
+    if (progress >= 1) {
+      show(current + 1);
+      if (current >= phrases.length) return setPlaying(false);
+      follow();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function setPlaying(next: boolean): void {
+    playing = next;
+    play.textContent = next ? 'Pause' : 'Play';
+    if (!next) return;
+    if (current < 0 || current >= phrases.length) show(0);
+    follow();
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  play.addEventListener('click', () => setPlaying(!playing));
+  speed.addEventListener('input', () => {
+    speedLabel.value = `${speed.valueAsNumber}×`;
+  });
+
+  // The reader always wins: any manual scroll hands control back.
+  const handOver = () => playing && setPlaying(false);
+  addEventListener('wheel', handOver, { passive: true });
+  addEventListener('touchmove', handOver, { passive: true });
+  addEventListener('scroll', () => {
+    if (playing) return;
+    const line = innerHeight * READING_LINE;
+    if (story.getBoundingClientRect().top > line) return;
+    show(phrases.findLastIndex(phrase => phrase.getBoundingClientRect().top <= line));
+  });
+
+  addEventListener('keydown', event => {
+    const box = story.getBoundingClientRect();
+    const inView = box.top < innerHeight && box.bottom > 0;
+    const onControl = (event.target as Element).closest('button, input, a');
+    if (event.code !== 'Space' || onControl || !inView) return;
+    event.preventDefault();
+    setPlaying(!playing);
+  });
+</script>

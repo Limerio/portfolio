@@ -1,0 +1,43 @@
+---
+import Section from './Section.astro';
+
+const styles = [
+  ['display', 'text-display', 'Limerio', 'リメリオ'],
+  ['title', 'text-title', 'I wanted to know what was under the tools I used every day.', '毎日使う道具の、その下にあるものを知りたかった。'],
+  [
+    'story',
+    'text-story',
+    'So I picked up Rust and rebuilt small versions of them: a key-value store, a load balancer, a file hasher.',
+    'だからRustを手に取り、小さな版を作り直した。キーバリューストア、ロードバランサー、ハッシュ計算ツール。',
+  ],
+  [
+    'body',
+    'text-body',
+    'I build clean, practical web applications with thoughtful interfaces, reliable systems, and software that stays easy to understand.',
+    '考え抜かれたインターフェース、信頼できる仕組み、理解しやすさを大切にしながら、実用的なWebアプリケーションを作っています。',
+  ],
+  ['label', 'text-label', 'Full-stack developer', 'フルスタック開発者'],
+  ['caption', 'text-caption', 'Développeur full-stack, 2018–2026', 'フルスタック開発者、2018–2026'],
+];
+---
+
+<Section title="Type">
+  <div class="grid">
+    {
+      styles.map(([name, size, english, japanese]) => (
+        <div class="grid gap-x-10 gap-y-8 border-t border-line py-8 lg:grid-cols-2">
+          {[
+            ['en', english],
+            ['ja', japanese],
+          ].map(([lang, sentence]) => (
+            <div lang={lang}>
+              <p class:list={['max-w-prose text-pretty', size]} data-sample>{sentence}</p>
+              <p class="mt-3 text-caption text-content-secondary tabular-nums" data-type lang="en" />
+              <p class="text-caption text-content-secondary" lang="en">{name}</p>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</Section>

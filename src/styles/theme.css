@@ -1,0 +1,82 @@
+/* Generated from DESIGN.md by scripts/ds-theme.ts. Do not edit. */
+@theme static {
+  --color-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --ease-*: initial;
+  --font-sans: 'Geist Variable', 'Noto Sans JP Variable', 'Hiragino Sans', sans-serif;
+  --color-surface-page: light-dark(#f7f5ef, #11100d);
+  --color-surface-raised: light-dark(#fffdf8, #1e1c17);
+  --color-surface-sunken: light-dark(#ebe7dc, #090806);
+  --color-content-primary: light-dark(#181612, #f4efe4);
+  --color-content-secondary: light-dark(#665f55, #b9b0a0);
+  --color-content-on-action: light-dark(#f7f5ef, #11100d);
+  --color-line: light-dark(#dcd7cb, #35322b);
+  --color-line-strong: light-dark(#857e71, #857e71);
+  --color-accent: light-dark(#b3401c, #ff8f66);
+  --color-action: light-dark(#181612, #f4efe4);
+  --color-action-hover: light-dark(#35322b, #fffdf8);
+  --text-display: 5rem;
+  --text-display--font-weight: 600;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.055em;
+  --text-title: 2.75rem;
+  --text-title--font-weight: 600;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.04em;
+  --text-story: 1.625rem;
+  --text-story--font-weight: 400;
+  --text-story--line-height: 1.5;
+  --text-story--letter-spacing: -0.01em;
+  --text-body: 1rem;
+  --text-body--font-weight: 400;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+  --text-label: 0.875rem;
+  --text-label--font-weight: 500;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0em;
+  --text-caption: 0.875rem;
+  --text-caption--font-weight: 400;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0em;
+  --radius-pill: 9999px;
+  --radius-panel: 20px;
+  --radius-inset: 12px;
+  --radius-avatar: 32px;
+  --shadow-float: 0 18px 55px light-dark(rgb(24 22 18 / 0.08), rgb(0 0 0 / 0.32));
+  --transition-duration-press: 120ms;
+  --ease-press: cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-duration-phrase: 240ms;
+  --ease-phrase: ease;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (width < 40rem) {
+    :root {
+      --text-display: 3.5rem;
+      --text-title: 2rem;
+      --text-story: 1.3125rem;
+    }
+  }
+
+  :lang(ja) {
+    --text-display--line-height: 1.2;
+    --text-display--letter-spacing: 0em;
+    --text-title--line-height: 1.35;
+    --text-title--letter-spacing: 0em;
+    --text-story--line-height: 1.8;
+    --text-story--letter-spacing: 0em;
+    --text-body--line-height: 1.85;
+    --text-label--line-height: 1.65;
+    --text-caption--line-height: 1.65;
+  }
+}

@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/noto-sans-jp';
+import Link from '../components/ui/Link.astro';
+import Color from './Color.astro';
+import Components from './Components.astro';
+import Motion from './Motion.astro';
+import Shape from './Shape.astro';
+import Story from './Story.astro';
+import Type from './Type.astro';
+
+const sections = ['Color', 'Type', 'Shape', 'Motion', 'Components', 'Together'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Kitchen sink</title>
+  </head>
+  <body class="bg-surface-page font-sans text-body text-content-primary antialiased">
+    <header
+      class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 text-caption sm:px-10"
+    >
+      <nav class="flex flex-wrap gap-4" aria-label="Sections">
+        {sections.map(name => <Link href={`#${name.toLowerCase()}`}>{name}</Link>)}
+      </nav>
+      <fieldset class="flex gap-4" id="theme">
+        <legend class="sr-only">Theme</legend>
+        {
+          [
+            ['light dark', 'System'],
+            ['light', 'Light'],
+            ['dark', 'Dark'],
+          ].map(([value, label], index) => (
+            <label class="flex items-center gap-1.5">
+              <input class="accent-accent" type="radio" name="theme" value={value} checked={index === 0} />
+              {label}
+            </label>
+          ))
+        }
+      </fieldset>
+    </header>
+    <main>
+      <Color />
+      <Type />
+      <Shape />
+      <Motion />
+      <Components />
+      <Story />
+    </main>
+    <script>
+      import { measure } from './measure';
+
+      document.querySelector('#theme')?.addEventListener('change', event => {
+        document.documentElement.style.colorScheme = (event.target as HTMLInputElement).value;
+        measure();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', measure);
+      addEventListener('resize', measure);
+      document.fonts.ready.then(measure);
+    </script>
+  </body>
+</html>

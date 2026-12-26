@@ -1,0 +1,31 @@
+---
+import Section from './Section.astro';
+---
+
+<Section title="Motion">
+  <div class="grid gap-8 sm:grid-cols-2">
+    <div>
+      <button
+        class="min-h-11 rounded-pill bg-action px-5 text-label text-content-on-action transition duration-press ease-press hover:bg-action-hover active:scale-97"
+        type="button">Press me</button
+      >
+      <p class="mt-3 text-caption text-content-secondary">press: hover and press on the Play button</p>
+    </div>
+    <div>
+      <button
+        class="min-h-11 text-start text-story text-content-secondary transition-colors duration-phrase ease-phrase aria-pressed:text-accent"
+        type="button"
+        aria-pressed="false"
+        id="phrase-motion">A load balancer.</button
+      >
+      <p class="mt-3 text-caption text-content-secondary">phrase: press the text to start and stop reading it</p>
+    </div>
+  </div>
+</Section>
+
+<script>
+  const phrase = document.querySelector('#phrase-motion');
+  phrase?.addEventListener('click', () => {
+    phrase.setAttribute('aria-pressed', String(phrase.getAttribute('aria-pressed') !== 'true'));
+  });
+</script>
